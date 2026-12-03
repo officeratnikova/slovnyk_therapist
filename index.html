@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кишеньковий словник масажиста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,800;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: теплий, іронічний подарунок-книжка
+   IDEA: кишеньковий словник у бордовій палітурці з тисненням
+   PICTURE: золота контурна статуетка культуриста на п'єдесталі
+   COLOUR and TYPE: бордо + золота фольга + кремовий папір; Literata
+   LAYOUT: сторінки, що гортаються, закладки-розділи праворуч */
+:root{
+  --desk:#CFC5BC;
+  --paper:#F7F2EA;
+  --ink:#1E1716;
+  --ink-soft:#64554F;
+  --cloth:#6A1222;
+  --cloth-dk:#430A15;
+  --wine:#7A1A2B;
+  --gold:#D2AC5E;
+  --foil:linear-gradient(100deg,#9C7A35 0%,#F1D998 32%,#B88F42 52%,#E8CB82 74%,#9C7A35 100%);
+  --f:"Literata",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --desk:#160C0E; } }
+:root[data-theme="dark"]{ --desk:#160C0E; }
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{
+  margin:0;overflow:hidden;
+  background:var(--desk);
+  font-family:var(--f);color:var(--ink);
+  display:grid;place-items:center;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.book{position:relative;width:min(100vw,430px);height:min(100%,920px);perspective:1800px}
+@media (min-width:500px){
+  .book{height:min(calc(100% - 40px),900px)}
+  .pg{border-radius:3px 8px 8px 3px}
+}
+
+/* ---------- PAGES ---------- */
+.pg{
+  position:absolute;inset:0;background:var(--paper);
+  transform-origin:left center;transform:rotateY(0deg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .75s cubic-bezier(.45,.05,.25,1),visibility 0s 0s;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.5);
+  overflow:hidden;visibility:visible;
+}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%);opacity:0;transition:opacity .75s ease}
+.pg.turned{transform:rotateY(-178deg);visibility:hidden;pointer-events:none;transition:transform .75s cubic-bezier(.45,.05,.25,1),visibility 0s .75s}
+.pg.turned::after{opacity:1}
+.pg.fast{transition-duration:.38s,0s}
+.pg.fast.turned{transition:transform .38s cubic-bezier(.45,.05,.25,1),visibility 0s .38s}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(60,10,20,.1),rgba(0,0,0,0))}
+
+/* ---------- COVER ---------- */
+.cover{
+  background-color:var(--cloth);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 32%,transparent 35%,rgba(20,0,5,.6));
+  color:var(--gold);
+  display:flex;flex-direction:column;align-items:center;
+  padding:34px 30px 118px 40px;text-align:center;
+}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 70%,rgba(255,255,255,.06))}
+.frame{position:absolute;inset:18px 18px 18px 30px;border:1.5px solid rgba(210,172,94,.75);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:6px;border:.75px solid rgba(210,172,94,.45)}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-top{margin:22px 0 0;font-size:11px;line-height:1.9;letter-spacing:.24em;padding-left:.24em;font-weight:600}
+.cv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-height:0}
+.statue{display:block;height:clamp(120px,27vh,230px);width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.statue.glow{animation:glint 4.5s ease-in-out 1s infinite}
+@keyframes glint{0%,100%{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 10px rgba(241,217,152,.35))}}
+.cv-kicker{margin:6px 0 0;font-size:13px;letter-spacing:.34em;font-weight:600;padding-left:.34em}
+.cv-title{margin:0;font-weight:800;letter-spacing:.12em;line-height:1;padding-left:.12em;font-size:44px}
+.cv-who{margin:-2px 0 0;font-style:italic;font-size:24px;line-height:1.2}
+.cv-sub{margin:0;font-style:italic;font-size:16px;line-height:1.4;max-width:16em;opacity:.95}
+.orn{display:flex;align-items:center;gap:10px;width:120px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:rgba(210,172,94,.7)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.cv-for{margin:0 0 6px;font-style:italic;font-size:16px}
+
+/* ---------- RUNNING HEAD ---------- */
+.rh{
+  position:absolute;left:30px;right:52px;top:22px;
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.2em;color:var(--wine);
+  padding-bottom:8px;border-bottom:1px solid rgba(106,18,34,.4);
+}
+.rh span:last-child{letter-spacing:.05em;font-variant-numeric:oldstyle-nums;color:var(--ink-soft)}
+
+/* ---------- ENTRY ---------- */
+.body{position:absolute;left:30px;right:52px;top:17%;bottom:110px}
+.bgl{position:absolute;left:-6px;bottom:-40px;font-weight:800;font-size:min(58vh,440px);line-height:.8;
+  color:rgba(106,18,34,.055);pointer-events:none;user-select:none}
+.hw{margin:0 0 -2px;font-weight:800;line-height:1.06;letter-spacing:.01em;white-space:nowrap;padding-top:.12em;font-size:52px}
+.why{margin:0;font-size:21px;line-height:1.42;color:var(--ink);text-wrap:pretty}
+.rule{width:44px;height:1.5px;background:var(--wine);margin:24px 0 20px;opacity:.85}
+.def p{margin:16px 0 0;font-size:19.5px;line-height:1.45;font-style:italic;color:var(--wine);text-wrap:pretty}
+.def p + p{margin-top:4px}
+.reveal{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.pg.on .reveal{opacity:1;transform:none}
+.pg.on .reveal.d1{transition-delay:.25s}.pg.on .reveal.d2{transition-delay:.4s}.pg.on .reveal.d3{transition-delay:.55s}.pg.on .reveal.d4{transition-delay:.7s}
+
+/* final wish */
+.label{margin:0 0 16px;font-size:11px;letter-spacing:.26em;font-weight:600;color:var(--wine)}
+.phr-def{margin:0;font-size:20px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.hw + .phr-def{margin-top:20px}
+.phr-def + .phr-def{margin-top:14px}
+.phr-def b{font-weight:600;color:var(--wine)}
+
+/* colophon */
+.colo{position:absolute;left:30px;right:30px;top:0;bottom:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.colo .mini{height:84px;width:auto;color:var(--wine);margin-bottom:18px}
+.colo .c-title{margin:0 0 20px;font-style:italic;font-size:18px;line-height:1.4;max-width:16em}
+.colo .c-line{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.colo .c-sep{width:30px;height:1px;background:rgba(106,18,34,.45);margin:22px 0}
+.seal{margin:0;font-weight:800;font-size:17px;line-height:1.3;letter-spacing:.01em;color:var(--wine);max-width:300px;text-align:left;
+  display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;border:1.5px solid currentColor;outline:1px solid currentColor;outline-offset:3px}
+
+.seal .wink{flex:none;width:38px;height:38px}
+
+/* ---------- THUMB TABS ---------- */
+.tabs{position:absolute;z-index:300;right:0;top:18%;bottom:28%;width:30px;
+  display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s ease}
+.tabs.off{opacity:0;pointer-events:none}
+.tab{flex:none;height:min(38px,15%);border:0;padding:0 0 0 2px;cursor:pointer;
+  background:var(--cloth);color:var(--gold);border-radius:5px 0 0 5px;
+  font-weight:600;font-size:13px;box-shadow:-1px 1px 3px rgba(0,0,0,.25);
+  transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.tab.cur{background:var(--ink);color:var(--paper);transform:translateX(-5px)}
+
+/* ---------- NAV ---------- */
+.nav{position:absolute;z-index:400;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:0 20px 26px;height:100px;pointer-events:none}
+.nav > *{pointer-events:auto}
+.btn{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;height:52px;border-radius:26px;padding:0 30px;
+  font-size:17px;font-weight:600;letter-spacing:.02em;background:var(--ink);color:var(--paper);
+  display:inline-flex;align-items:center;gap:10px;transition:transform .1s ease,background .3s,color .3s,border-color .3s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.round{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;background:transparent;color:var(--ink);border:1.5px solid rgba(30,23,22,.35)}
+.round.hide{visibility:hidden}
+.nav.on-cover .btn.main{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.nav.on-cover .round{color:var(--gold);border-color:rgba(210,172,94,.5)}
+.mute .x{display:none}
+.mute[aria-pressed="true"] .x{display:inline}
+.mute[aria-pressed="true"] .w{display:none}
+
+@media (max-height:680px){
+  .body{top:13%}
+  .def p{font-size:18px}
+  .phr-def{font-size:17px}
+  .why{font-size:19px}
+  .cv-title{font-size:38px}.cv-who{font-size:21px}.cv-sub{font-size:14.5px}
+  .colo .mini{height:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg,.pg.turned,.pg::after,.reveal{transition-duration:.01s!important}
+  .statue.glow{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gf" x1="0" y1="0" x2="200" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B88F42"/><stop offset=".35" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#B88F42"/><stop offset=".8" stop-color="#ECD08A"/><stop offset="1" stop-color="#9C7A35"/>
+    </linearGradient>
+    <g id="half">
+      <path d="M100 14 C93 14 88 19 88 27 C88 35 90.5 41 94 45 L94 51 C88 55 80 57 72 58 C66 58 62 57 59 54 C56 42 49 36 44 40 C44 34 44.5 30 45.5 26 C47.5 23 47.5 19 45 17 C42 14 37 14 34.5 16.5 C32 19 32 23 33 26 C30 36 28.5 47 29 56 C29.5 63 34 67.5 41 68.5 C48 69.5 56 69 63 67.5 C63 78 65 92 68 104 C71 116 76 124 77 134 C77 142 74 148 72.5 156 C71 175 74 195 77 210 C79 222 82 238 85 252 C87 262 88.5 270 88.5 276 C86 278 84 280 84 282 L100 282"/>
+    </g>
+    <symbol id="statue" viewBox="0 0 200 330">
+      <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#half"/>
+        <use href="#half" transform="translate(200 0) scale(-1 1)"/>
+        <path d="M100 162 V280" stroke-width="1.3" opacity=".55"/>
+        <path d="M74 282 H126 L130 289 H70 Z"/>
+        <rect x="62" y="289" width="76" height="25" rx="1.5"/>
+        <path d="M66 294 H134 M66 309 H134" stroke-width="1" opacity=".5"/>
+        <path d="M56 314 H144 L148 324 H52 Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="book" id="book" aria-live="polite">
+  <div class="tabs off" id="tabs"></div>
+  <nav class="nav on-cover" id="nav">
+    <button class="btn round hide" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="btn main" id="next"><span id="nextLabel">Відкрити</span></button>
+    <button class="btn round mute" id="mute" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </nav>
+</main>
+
+<script>
+(function(){
+"use strict";
+const A="́";
+const nb = s => s.replace(/(^|[\s>(«])([ІЙАВЗУОіїйавзуоIi])\s/g,"$1$2 ").replace(/(^|[\s>])([ІЙАВЗУОіїйавзуо])\s/g,"$1$2 ");
+const st = s => nb(s.replace(/\+/g,A));
+
+const SECTIONS=["БАТЬКІВСТВО","ВІДНОВЛЕННЯ","ІНВЕСТИЦІЇ","МАЙСТЕРНІСТЬ"];
+const ENTRIES=[
+  {s:0,w:["СІМЕ+ЙНИЙ","КАПІТА+Л"],t:"—\u00A0син, донечка й любов, яка примножується без жодних додаткових внесків.",g:"Щоб душевне багатство вимірювалося обіймами."},
+  {s:0,w:["БЕЗУМО+ВНА","ПІДТРИ+МКА"],t:"—\u00A0коли ти для своїх дітей і майстер на всі руки, і супергерой, і просто тато.",g:"Щоб пишатись тим, як проживаєш життя."},
+  {s:1,w:["РЕСУ+РС"],t:"—\u00A0запас сил, якого вистачає і на клієнтів, і на власні амбіції, і на домашній чемпіонат із виховання двох дітей.",g:"Щоб сил вистачало на все — і ще лишалося."},
+  {s:1,w:["БАЛА+НС"],t:"—\u00A0стан, коли спина не болить, графік не тріщить, а вдома чекають троє найважливіших людей.",g:"Щоб життя було багатогранним і в кайф."},
+  {s:1,w:["РЕЛА+КС"],t:"—\u00A0рідкісний, але бажаний стан. Особливо після появи другої дитини.",g:"Щоб масажист і сам інколи лягав на стіл, щоб розслабитись у задоволення."},
+  {s:2,w:["ДОВГОСТРОКО+ВА","СТРАТЕ+ГІЯ"],t:"—\u00A0вкладатися сьогодні в те, що матиме найбільшу цінність завтра.",g:"Щоб завтрашній ти дякував сьогоднішньому."},
+  {s:2,w:["ДИВЕРСИФІКА+ЦІЯ"],t:"—\u00A0розвивати тіло, розум, професію, стосунки й капітал. Не тримати всі активи в одному портфелі.",g:"Щоб жодна криза не застала зненацька."},
+  {s:2,w:["СКЛА+ДНИЙ","ВІДСО+ТОК"],t:"—\u00A0коли маленькі щоденні зусилля з часом дають результат, який перевершує очікування.",g:"Щоб випрацювати звичку кожен раз робити хоча б на 1% краще, ніж попередній, і щоб результати значно перевищували очікування."},
+  {s:2,w:["А+КТИВ","ІЗ НАЙВИ+ЩОЮ","ДОХІ+ДНІСТЮ"],t:"—\u00A0здоров’я, близькі люди й час, проведений разом. Тут дивіденди вимірюються не в грошах.",g:"Щоб завжди пам’ятати, що насправді в житті найцінніше."},
+  {s:3,w:["ТАЛА+НТ"],t:"—\u00A0здатність знаходити правильну точку впливу. У професії, у житті й на міжнародних чемпіонатах.",g:"Щоб і життя, і робота сяяли яскравіше."},
+  {s:3,w:["ОСОБИ+СТИЙ","РЕКО+РД"],t:"—\u00A0результат, після якого замість відпочинку хочеться ставити нову мету.",g:"Щоб завжди було куди рости."},
+  {s:3,w:["ВИЗНА+ННЯ"],t:"—\u00A0коли твої руки говорять переконливіше за будь-яке резюме.",g:"Щоб твою роботу цінували так, як вона того варта."}
+];
+const STATUE=(cls,stroke)=>`<svg class="${cls}" viewBox="0 0 200 330" stroke="${stroke}" aria-hidden="true"><use href="#statue"/></svg>`;
+
+const book=document.getElementById("book"), tabsEl=document.getElementById("tabs"),
+      nav=document.getElementById("nav"), nextBtn=document.getElementById("next"),
+      nextLabel=document.getElementById("nextLabel"), prevBtn=document.getElementById("prev"),
+      muteBtn=document.getElementById("mute");
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- build pages ---------- */
+const pages=[];
+function addPage(cls,html,meta){
+  const p=document.createElement("section");
+  p.className="pg "+cls; p.innerHTML=html; p.meta=meta||{};
+  book.insertBefore(p,tabsEl); pages.push(p); return p;
+}
+addPage("cover",`
+  <div class="frame"></div>
+  <p class="cv-top foil">СПЕЦВИПУСК<br>ДО ДНЯ НАРОДЖЕННЯ ДМИТРА</p>
+  <div class="cv-mid">
+    ${STATUE("statue glow","url(#gf)")}
+    <p class="cv-kicker foil">КИШЕНЬКОВИЙ</p>
+    <h1 class="cv-title foil">СЛОВНИК</h1>
+    <p class="cv-who foil">масажиста</p>
+    <div class="orn"><i></i></div>
+  </div>
+  <p class="cv-for foil">видання перше, іменне</p>
+`,{kind:"cover"});
+
+ENTRIES.forEach((e,i)=>{
+  const plain=e.w.join(" ").replace(/\+/g,"");
+  addPage("paper",`
+    <div class="rh"><span>${SECTIONS[e.s]}</span><span>${i+1}</span></div>
+    <div class="body">
+      <div class="bgl" aria-hidden="true">${plain[0]}</div>
+      <h2 class="hw reveal" data-lines="${e.w.length}">${e.w.map(st).join("<br>")}</h2>
+      <div class="def"><p class="reveal d1">${nb(e.t)}</p></div>
+      <div class="rule reveal d2"></div>
+      <p class="why reveal d3">${nb(e.g)}</p>
+    </div>
+  `,{kind:"entry",sec:e.s});
+});
+
+addPage("paper",`
+  <div class="rh"><span>ПОБАЖАННЯ</span><span>${ENTRIES.length+1}</span></div>
+  <div class="body" style="top:14%">
+    <div class="bgl" aria-hidden="true">Ж</div>
+    <p class="label reveal">ГОЛОВНЕ ПОБАЖАННЯ</p>
+    <h2 class="hw reveal d1" data-lines="2">${st("ЖИТТЄ+ВИЙ")}<br>${st("ТО+НУС")}</h2>
+    <p class="phr-def reveal d2">${nb("—\u00A0щоб вистачало <b>сил</b> — на нові перемоги, <b>здоров’я</b> — на великі плани, <b>часу</b> — на себе й родину, а <b>капітал</b> зростав не лише фінансовий, а й людський.")}</p>
+    <p class="phr-def reveal d3">${nb("І щоб у твоєму житті завжди було більше приводів для радості, ніж точок напруги.")}</p>
+  </div>
+`,{kind:"entry",sec:4});
+
+addPage("paper",`
+  <div class="colo">
+    ${STATUE("mini reveal","currentColor")}
+    <p class="c-title reveal">Кишеньковий словник масажиста</p>
+    <p class="c-line reveal d1">Спецвипуск до дня народження, іменний.</p>
+    <p class="c-line reveal d1">Укладено з вдячністю і повагою до Дмитра.</p>
+    <p class="c-line reveal d2">Підписано до друку 01.12.2026.</p>
+    <p class="c-line reveal d2">Наклад: 1 примірник.</p>
+    <div class="c-sep reveal d2"></div>
+    <p class="seal reveal d3"><span>Кожен термін перевірити руками майстра</span><svg class="wink" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M13.5 14.5v3.5"/><path d="M23.5 16.5q3.2-2.8 6.5 0"/><path d="M10.5 23q9.5 8.5 19 0"/><path d="M16.8 27.6v2.6a3.2 3.2 0 0 0 6.4 0v-2.4"/><path d="M20 28.4v2.4" stroke-width="1.2" opacity=".6"/></svg></p>
+  </div>
+`,{kind:"colophon"});
+
+pages.forEach((p,i)=>p.style.zIndex=String(200-i));
+const LAST=pages.length-1;
+
+/* tabs: one per section */
+const TAB_NAMES=SECTIONS.concat(["ПОБАЖАННЯ"]);
+const tabMap=[];
+pages.forEach((p,i)=>{ if(p.meta.kind==="entry"&&!tabMap.find(t=>t.s===p.meta.sec)) tabMap.push({s:p.meta.sec,i}); });
+tabMap.forEach(t=>{
+  const b=document.createElement("button"); b.className="tab"; b.textContent=TAB_NAMES[t.s][0];
+  b.setAttribute("aria-label","Розділ: "+TAB_NAMES[t.s].toLowerCase());
+  b.addEventListener("click",()=>goTo(t.i));
+  t.el=b; tabsEl.appendChild(b);
+});
+
+/* ---------- fit headwords ---------- */
+function fit(){
+  pages.forEach(p=>{
+    const hw=p.querySelector(".hw"); if(!hw) return;
+    const avail=p.querySelector(".body").clientWidth;
+    const cap=hw.dataset.lines==="1"?60:(hw.dataset.lines==="2"?48:42);
+    hw.style.fontSize="100px"; hw.style.display="inline-block";
+    const w=hw.offsetWidth||1;
+    hw.style.display="";
+    hw.style.fontSize=Math.min(cap,avail/w*100*.98).toFixed(1)+"px";
+  });
+}
+
+/* ---------- audio ---------- */
+let ac=null,master=null,noiseBuf=null,muted=false;
+function initAudio(){
+  if(ac){ if(ac.state==="suspended") ac.resume(); return; }
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain(); master.gain.value=.35; master.connect(ac.destination);
+    noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.6),ac.sampleRate);
+    const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }catch(e){ ac=null; }
+}
+function flip(vol,dur){
+  if(!ac||muted) return;
+  vol=vol||.22; dur=dur||.32;
+  const t=ac.currentTime;
+  const s=ac.createBufferSource(); s.buffer=noiseBuf;
+  const f=ac.createBiquadFilter(); f.type="bandpass"; f.Q.value=.9;
+  f.frequency.setValueAtTime(700,t); f.frequency.exponentialRampToValueAtTime(3200,t+dur*.7);
+  const g=ac.createGain();
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+dur*.35); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur+.05);
+}
+function thump(){
+  if(!ac||muted) return;
+  const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+  o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(55,t+.18);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+.25);
+}
+muteBtn.addEventListener("click",()=>{ muted=!muted; muteBtn.setAttribute("aria-pressed",String(muted)); });
+
+/* ---------- navigation ---------- */
+let cur=0, lock=false;
+function ui(){
+  pages.forEach((p,i)=>{ p.classList.toggle("turned",i<cur); p.classList.toggle("on",i===cur); p.setAttribute("aria-hidden",i===cur?"false":"true"); });
+  const kind=pages[cur].meta.kind;
+  nav.classList.toggle("on-cover",kind==="cover");
+  prevBtn.classList.toggle("hide",cur===0);
+  nextLabel.textContent= cur===0?"Відкрити":(cur===LAST?"Закрити словник":"Гортати");
+  tabsEl.classList.toggle("off",kind!=="entry");
+  tabMap.forEach(t=>t.el.classList.toggle("cur",kind==="entry"&&pages[cur].meta.sec===t.s));
+}
+function step(dir){
+  if(lock) return;
+  const to=cur+dir; if(to<0||to>LAST) return;
+  initAudio();
+  if(cur===0&&dir>0) thump();
+  flip();
+  cur=to; ui();
+  lock=true; setTimeout(()=>lock=false,reduce?50:380);
+}
+async function goTo(target){
+  if(lock||target===cur) return;
+  lock=true; initAudio();
+  const dir=target>cur?1:-1;
+  pages.forEach(p=>p.classList.add("fast"));
+  while(cur!==target){
+    cur+=dir; flip(.14,.2); ui();
+    await new Promise(r=>setTimeout(r,reduce?0:70));
+  }
+  setTimeout(()=>{ pages.forEach(p=>p.classList.remove("fast")); lock=false; },reduce?0:420);
+}
+nextBtn.addEventListener("click",()=>{ if(cur===LAST) goTo(0); else step(1); });
+prevBtn.addEventListener("click",()=>step(-1));
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") { if(cur<LAST) step(1); }
+  else if(e.key==="ArrowLeft") step(-1);
+});
+let sx=null, sy=null;
+book.addEventListener("touchstart",e=>{
+  if(e.target.closest(".tabs,.nav")) { sx=null; return; }
+  sx=e.touches[0].clientX; sy=e.touches[0].clientY;
+},{passive:true});
+book.addEventListener("touchend",e=>{
+  if(sx===null) return;
+  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  sx=null;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3){ if(dx<0){ if(cur<LAST) step(1); } else step(-1); }
+},{passive:true});
+
+ui(); fit();
+let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(fit,120); });
+if(document.fonts){
+  Promise.race([Promise.all([document.fonts.load('800 40px Literata'),document.fonts.load('400 20px Literata'),document.fonts.load('italic 400 20px Literata')]),new Promise(r=>setTimeout(r,2500))])
+    .then(fit).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
